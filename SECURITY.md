@@ -14,4 +14,4 @@ Queries and technical issues can also be directed to the same team.
 
 This repository is a starter template. Reports about the template's code and configuration are in scope.
 
-Your own deployment, including your Stripe and Catalyst accounts, API keys, OAuth tokens and hosting setup, is your responsibility. Before going live, review the [Before Going Live](README.md#before-going-live) section of the README, and never commit `.env` files or secrets.
+You are responsible for your own deployment, including your hosting configuration, accounts, API keys, and OAuth tokens. Before going live, review [Before Going Live](README.md#before-going-live) and never commit `.env` files or secrets.
