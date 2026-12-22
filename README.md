@@ -58,3 +58,7 @@ For local checkout, `APP_BASE_URL` can be `http://localhost:3000`. If you change
 - The sample catalog ships with original, self-contained SVG illustrations. They are demo artwork, not photographs or exact variant previews. Confirm redistribution rights for any images you add.
 - The starter verifies payment; it does not persist shipping addresses for fulfillment. Connect an appropriate fulfillment system before accepting real orders.
 - If upgrading an existing deployment, review older order records created before customer fields were removed. Decide how to expire or remove those records, including local store files or backups, in line with your retention policy.
+
+## License
+
+This template is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
