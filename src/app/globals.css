@@ -1,0 +1,178 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-heading: var(--font-heading);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.965 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.965 0 0);
+  --muted-foreground: oklch(0.51 0 0);
+  --accent: oklch(0.965 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.91 0 0);
+  --input: oklch(0.91 0 0);
+  --ring: oklch(0.7 0 0);
+  --radius: 0.5rem;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+}
+
+.dark {
+  --background: oklch(0.115 0.005 260);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.155 0.006 260);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.155 0.006 260);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.97 0 0);
+  --primary-foreground: oklch(0.12 0 0);
+  --secondary: oklch(0.205 0.006 260);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.205 0.006 260);
+  --muted-foreground: oklch(0.68 0.008 260);
+  --accent: oklch(0.23 0.008 260);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 14%);
+  --ring: oklch(0.62 0 0);
+}
+
+@layer base {
+  /*
+   * Derived storefront design tokens synced with active shadcn preset.
+   * Placed inside @layer base so `npx shadcn apply <preset>` updates `:root`
+   * and `.dark` above without wiping storefront surface hierarchy or fonts.
+   */
+  :root {
+    --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+    --font-heading: var(--font-sans);
+
+    --storefront-radius-surface: var(--radius-xl);
+    --storefront-radius-control: var(--radius-lg);
+    --storefront-radius-badge: var(--radius-sm);
+
+    --storefront-bg-canvas: color-mix(in oklch, var(--muted) 92%, var(--primary) 8%);
+    --storefront-surface-hero: color-mix(in oklch, var(--secondary) 82%, var(--primary) 18%);
+    --storefront-surface-subtle: color-mix(in oklch, var(--muted) 88%, var(--primary) 12%);
+    --storefront-surface-header: var(--storefront-surface-hero);
+    --storefront-surface-footer: color-mix(in oklch, var(--muted) 84%, var(--primary) 16%);
+    --storefront-surface-media: color-mix(in oklch, var(--accent) 88%, var(--primary) 12%);
+
+    --storefront-shadow-card: 0 2px 6px -1px color-mix(in oklch, var(--foreground) 8%, transparent);
+    --storefront-shadow-card-hover: 0 14px 30px -10px color-mix(in oklch, var(--foreground) 18%, transparent);
+    --storefront-section-py: clamp(2.5rem, 4vw, 4.5rem);
+  }
+  .dark {
+    --storefront-bg-canvas: oklch(0.115 0.005 260);
+    --storefront-surface-hero: linear-gradient(180deg, oklch(0.18 0.007 260) 0%, oklch(0.145 0.006 260) 100%);
+    --storefront-surface-subtle: oklch(0.175 0.006 260);
+    --storefront-surface-header: oklch(0.125 0.005 260);
+    --storefront-surface-footer: oklch(0.13 0.005 260);
+    --storefront-surface-media: oklch(0.195 0.006 260);
+
+    --storefront-shadow-card: 0 1px 2px 0 color-mix(in oklch, black 40%, transparent), 0 8px 24px -8px color-mix(in oklch, black 45%, transparent);
+    --storefront-shadow-card-hover: 0 16px 36px -12px color-mix(in oklch, black 65%, transparent);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply scroll-smooth font-sans;
+  }
+  body {
+    @apply antialiased selection:bg-primary selection:text-primary-foreground bg-background text-foreground;
+  }
+  button:not(:disabled), [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@utility storefront-container {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility storefront-canvas {
+  background-color: var(--storefront-bg-canvas);
+  color: var(--foreground);
+}
+
+@utility storefront-section {
+  padding-block: var(--storefront-section-py);
+}
+
+@utility storefront-surface-hero {
+  background: var(--storefront-surface-hero);
+}
+
+@utility storefront-surface-subtle {
+  background-color: var(--storefront-surface-subtle);
+}
+
+@utility storefront-surface-header {
+  background-color: color-mix(in oklch, var(--storefront-surface-header) 92%, transparent);
+}
+
+@utility storefront-surface-footer {
+  background-color: var(--storefront-surface-footer);
+}
+
+@utility storefront-heading {
+  @apply font-heading tracking-tight text-foreground;
+}
+
+@utility storefront-kicker {
+  @apply font-heading text-xs font-semibold tracking-wider text-muted-foreground uppercase;
+}
+
+@utility storefront-media-frame {
+  border-radius: var(--storefront-radius-surface);
+  background-color: var(--storefront-surface-media);
+  @apply border border-border;
+}
+
+@utility storefront-control-frame {
+  border-radius: var(--storefront-radius-control);
+  @apply border border-input bg-background;
+}
